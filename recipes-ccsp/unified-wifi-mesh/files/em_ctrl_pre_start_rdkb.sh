@@ -24,3 +24,5 @@ if [ ! -f /nvram/test_cert.crt ]; then
     cp /usr/ccsp/EasyMesh/create-cert /nvram
     echo "Copied easymesh cert crt and key to /nvram"
 fi
+
+exit 0
