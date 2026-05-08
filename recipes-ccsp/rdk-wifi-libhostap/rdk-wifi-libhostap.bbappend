@@ -1,10 +1,7 @@
-SRC_URI_remove += "${RDKB_CCSP_ROOT_GIT}/rdk-wifi-libhostap;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=rdk-wifi-libhostap"
-
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
 S = "${WORKDIR}/git"
 
-SRC_URI += "git://w1.fi/hostap.git;protocol=https;branch=main;destsuffix=${S}/source/hostap-${HOSTAPD_PV};name=${HOSTAPD_PV}"
 SRCREV_2.10 = "9d07b9447e76059a2ddef2a879c57d0934634188"
 SRCREV_2.11 = "d945ddd368085f255e68328f2d3b020ceea359af"
 
