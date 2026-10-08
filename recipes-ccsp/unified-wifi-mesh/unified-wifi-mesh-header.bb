@@ -7,7 +7,7 @@ SRC_URI = "${@bb.utils.contains('DISTRO_FEATURES', 'BuildFromTip', 'git://github
 PV = "v0.3.1"
 
 S = "${UNPACKDIR}/${PN}-${PV}"
-SRCREV_Unified-wifi-mesh_header = "${@d.getVar('AUTOREV') if bb.utils.contains('DISTRO_FEATURES', 'BuildFromTip', True, False, d) else 'a8fb93e9a45340cc2bcd01d35027c4f16962481b'}"
+SRCREV_Unified-wifi-mesh_header = "${@d.getVar('AUTOREV') if bb.utils.contains('DISTRO_FEATURES', 'BuildFromTip', True, False, d) else '118c9be80aa63ccbaf155095d69b3f60694115fd'}"
 SRCREV_FORMAT = "Unified-wifi-mesh_header"
 
 
