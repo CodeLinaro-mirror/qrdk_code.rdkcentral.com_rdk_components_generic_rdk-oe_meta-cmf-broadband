@@ -19,13 +19,15 @@
 [Unit]
 Description=EasyMesh Agent service
 After=onewifi.service ieee1905_em_agent.service
+Requires=ieee1905_em_agent.service
 
 [Service]
 Type=forking
+Environment="EM_LOG_PATH=/tmp/"
 WorkingDirectory=/usr/ccsp/EasyMesh
-ExecStartPre=/bin/sh -c 'sleep 30'
 ExecStartPre=/bin/sh -c '/usr/ccsp/EasyMesh/setup_ext_pre.sh'
-ExecStart=/bin/sh -c '/usr/bin/onewifi_em_agent >> /tmp/em_agent.log &'
+EnvironmentFile=-/etc/device.properties
+ExecStart=/bin/sh -c '/usr/bin/onewifi_em_agent >> ${EM_LOG_PATH}/em_agent.log &'
 Restart=always
 LimitCORE=0
 

@@ -18,14 +18,17 @@
 ##########################################################################
 [Unit]
 Description=EasyMesh Controller service
-After=mysqld.service ieee1905_em_ctrl.service CcspPandMSsp.service
+After=ieee1905_em_ctrl.service CcspPandMSsp.service
+Requires=ieee1905_em_ctrl.service
 
 [Service]
 Type=forking
 WorkingDirectory=/usr/ccsp/EasyMesh
+Environment="EM_LOG_PATH=/tmp/"
 ExecStartPre=/bin/sh -c '/usr/ccsp/EasyMesh/em_ctrl_pre_start_rdkb.sh'
 ExecStartPre=/bin/sh -c '/usr/ccsp/EasyMesh/setup_sqlite_db_pre.sh'
-ExecStart=/bin/sh -c '/usr/bin/onewifi_em_ctrl >> /tmp/em_ctrl.log &'
+EnvironmentFile=-/etc/device.properties
+ExecStart=/bin/sh -c '/usr/bin/onewifi_em_ctrl >> ${EM_LOG_PATH}/em_ctrl.log &'
 Restart=always
 LimitCORE=0
 
