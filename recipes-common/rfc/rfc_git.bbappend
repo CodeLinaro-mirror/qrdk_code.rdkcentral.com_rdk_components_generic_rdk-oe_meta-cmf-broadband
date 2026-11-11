@@ -18,4 +18,5 @@ do_configure_prepend(){
 do_install_append() {
        install -m 0755 ${S}/../RFCpostprocess.sh ${D}${base_libdir}/rdk/RFCpostprocess.sh
        install -m 0755 ${S}/../RFC_Reboot.sh ${D}${sysconfdir}/RFC_Reboot.sh
+       sed -i -e 's/RFC_CONFIG_SERVER_URL=.*$/RFC_CONFIG_SERVER_URL=https:\/\/xconf.rdkcentral.com\/featureControl\/getSettings/' ${D}${sysconfdir}/rfc.properties
 }
