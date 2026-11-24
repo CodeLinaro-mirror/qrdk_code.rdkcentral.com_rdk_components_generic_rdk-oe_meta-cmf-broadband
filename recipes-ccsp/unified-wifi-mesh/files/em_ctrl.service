@@ -25,6 +25,7 @@ Type=forking
 WorkingDirectory=/usr/ccsp/EasyMesh
 ExecStartPre=/bin/sh -c '/usr/ccsp/EasyMesh/em_ctrl_pre_start_rdkb.sh'
 ExecStartPre=/bin/sh -c '/usr/ccsp/EasyMesh/setup_sqlite_db_pre.sh'
+EnvironmentFile=-/etc/device.properties
 ExecStart=/bin/sh -c '/usr/bin/onewifi_em_ctrl >> /tmp/em_ctrl.log &'
 Restart=always
 LimitCORE=0

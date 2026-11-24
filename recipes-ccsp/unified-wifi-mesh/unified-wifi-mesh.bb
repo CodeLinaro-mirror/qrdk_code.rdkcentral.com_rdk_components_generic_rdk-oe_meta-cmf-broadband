@@ -39,6 +39,7 @@ CPPFLAGS_append = " \
 "
 CPPFLAGS_append = " -g -DEASY_MESH_NODE -DEM_APP -std=c++17 -DRDKB_BUILD "
 CPPFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'with_alsap',' -DAL_SAP', '', d)}"
+CPPFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'em_extender',' -DEXT_NETLINK_MONITOR', '', d)}"
 CFLAGS_append = " -DRDKB_BUILD "
 
 LDFLAGS_append = " \
