@@ -21,7 +21,7 @@ Description=ieee1905 EasyMesh Remote Agent service
 After=onewifi.service
 
 [Service]
-Type=forking
+Type=notify
 Environment="EM_LOG_PATH=/tmp/"
 # To enable trace log:
 # ``` /usr/bin/ieee1905 -f trace ```
@@ -40,7 +40,7 @@ WorkingDirectory=/usr/ccsp/EasyMesh
 EnvironmentFile=-/nvram/easymesh.properties
 ExecStartPre=/bin/sh -c '/usr/ccsp/EasyMesh/setup_ext_pre.sh'
 ExecStartPre=/bin/sh -c 'if [ ! -e "/sys/class/net/eth1_virt_peer/address" ]; then /usr/ccsp/EasyMesh/setup_veth_for_em.sh brlan0 eth1 false; fi'
-ExecStart=/bin/sh -c '/usr/bin/ieee1905 -f ${IEEE1905_LOG_LEVEL} -i eth1_virt_peer >> ${EM_LOG_PATH}/ieee1905_agent_log.txt &'
+ExecStart=/bin/sh -c 'exec /usr/bin/ieee1905 -f ${IEEE1905_LOG_LEVEL} -i eth1_virt_peer >> ${EM_LOG_PATH}/ieee1905_agent_log.txt 2>&1'
 ExecStopPost=/bin/sh -c 'ip link del eth1_virt_end  2>/dev/null; echo "Cleaned eth1_virt_end"'
 ExecStopPost=/bin/sh -c 'echo "`date`: Stopping/Restarting ieee1905_em_ext_agent.service" >> ${PROCESS_RESTART_LOG}'
 Restart=always

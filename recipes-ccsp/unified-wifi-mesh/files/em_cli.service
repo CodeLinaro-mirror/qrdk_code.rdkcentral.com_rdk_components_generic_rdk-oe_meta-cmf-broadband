@@ -22,9 +22,11 @@ After=em_agent.service
 
 [Service]
 Type=forking
+Environment="EM_LOG_PATH=/tmp/"
+EnvironmentFile=/etc/device.properties
 WorkingDirectory=/usr/ccsp/EasyMesh
 ExecStartPre=/bin/sh -c '/usr/ccsp/EasyMesh/em_cli_pre_start_rdkb.sh'
-ExecStart=/bin/sh -c '/usr/bin/onewifi_em_cli >> /tmp/em_cli.log &'
+ExecStart=/bin/sh -c '/usr/bin/onewifi_em_cli >> ${EM_LOG_PATH}/em_cli.log &'
 Restart=always
 
 
