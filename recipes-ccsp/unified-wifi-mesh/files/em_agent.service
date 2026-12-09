@@ -19,6 +19,7 @@
 [Unit]
 Description=EasyMesh Agent service
 After=onewifi.service ieee1905_em_agent.service em_ctrl.service
+PartOf=onewifi.service
 
 [Service]
 Type=forking
