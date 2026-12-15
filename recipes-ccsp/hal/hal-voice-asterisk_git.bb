@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
 PV = "1.0.0+git${SRCPV}"
 
-SRCREV = "${AUTOREV}"
+SRCREV = "a1267d687c40cadde0e249664a3c6f9b97b21fe4"
 
 SRC_URI = "git://github.com/rdkcentral/hal-voice-asterisk.git;branch=main;protocol=https \
     file://hal-voice-asterisk.service \
