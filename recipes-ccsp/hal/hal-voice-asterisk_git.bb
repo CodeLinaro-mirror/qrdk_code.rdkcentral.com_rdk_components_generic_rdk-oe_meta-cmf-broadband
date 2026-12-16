@@ -5,7 +5,8 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
 PV = "1.0.0+git${SRCPV}"
-SRCREV = "a1267d687c40cadde0e249664a3c6f9b97b21fe4"
+
+SRCREV = "857a3eea3d89a5557e7424f726884ecd67e9aa6e"
 
 SRC_URI = "git://github.com/rdkcentral/hal-voice-asterisk.git;branch=main;protocol=https \
     file://hal-voice-asterisk.service \
